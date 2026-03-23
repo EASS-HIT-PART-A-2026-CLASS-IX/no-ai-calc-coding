@@ -1,0 +1,14 @@
+[project]
+name = "frontend"
+version = "0.1.0"
+description = "Calculator Streamlit frontend"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "calculator-models",
+    "httpx>=0.28.1",
+    "streamlit>=1.55.0",
+]
+
+[tool.uv.sources]
+calculator-models = { workspace = true }

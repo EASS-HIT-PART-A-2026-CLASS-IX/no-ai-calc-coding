@@ -1,0 +1,19 @@
+[project]
+name = "backend"
+version = "0.1.0"
+description = "Calculator API backend"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "calculator-models",
+    "fastapi>=0.135.2",
+    "uvicorn[standard]>=0.42.0",
+]
+
+[dependency-groups]
+dev = [
+    "ruff>=0.15.7",
+]
+
+[tool.uv.sources]
+calculator-models = { workspace = true }

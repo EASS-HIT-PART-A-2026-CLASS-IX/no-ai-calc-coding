@@ -1,0 +1,25 @@
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    image: calc-backend:latest
+    init: true
+    restart: unless-stopped
+    ports:
+      - "${BACKEND_PORT:-8000}:8000"
+
+  frontend:
+    build:
+      context: .
+      dockerfile: frontend/Dockerfile
+    image: calc-frontend:latest
+    init: true
+    restart: unless-stopped
+    depends_on:
+      backend:
+        condition: service_healthy
+    environment:
+      API_BASE_URL: "${API_BASE_URL:-http://backend:8000}"
+    ports:
+      - "${FRONTEND_PORT:-8501}:8501"
